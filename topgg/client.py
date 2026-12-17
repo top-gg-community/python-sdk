@@ -569,7 +569,7 @@ class BaseApplicationClient(HttpClient):
     r"""
     Fetches a cursor-paginated list of votes for a project, ordered by creation date (oldest first within each page.)
 
-    :param id: The ID of the user to look up. The expected format depends on the source parameter.
+    :param id: The project's Top.gg ID.
     :type id: :py:class:`int`
     :param since: The creation date frame of reference. Defaults to :py:obj:`None`.
     :type since: :py:class:`~datetime.datetime` | :py:obj:`None`
@@ -941,7 +941,7 @@ class Oauth2URL:
 
 
 class Oauth2:
-  """
+  r"""
   An oauth2 manager.
 
   :param client_id: The client ID.
@@ -951,7 +951,7 @@ class Oauth2:
   :param redirect_uri: The redirect URI.
   :type redirect_uri: :py:class:`str`
   :param scopes: An array of scope strings.
-  :type scopes: :py:class:`list`[:py:class:`str`]
+  :type scopes: :py:class:`list`\ [:py:class:`str`\ ]
   :param session: Whether to use an existing :class:`~aiohttp.ClientSession` for requesting or not. Defaults to :py:obj:`None` (creates a new one instead).
   :type session: :class:`~aiohttp.ClientSession` | :py:obj:`None`
   """
