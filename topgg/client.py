@@ -635,7 +635,9 @@ class BaseApplicationClient(HttpClient):
     try:
       return PartialVote(
         await self._json_request(
-          'GET', f'/projects/{project_id}/votes/{user_id}', params={'source': source.value}
+          'GET',
+          f'/projects/{project_id}/votes/{user_id}',
+          params={'source': source.value},
         )
       )
     except RequestError as error:  # pragma: nocover
