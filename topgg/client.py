@@ -141,7 +141,7 @@ class ProjectClient(HttpClient):
 
   :param token: The project token to use.
   :type token: :py:class:`str`
-  :param session: Whether to use an existing :class:`~aiohttp.ClientSession` for requesting or not. Defaults to :py:obj:`None`  (creates a new one instead).
+  :param session: Whether to use an existing :class:`~aiohttp.ClientSession` for requesting or not. Defaults to :py:obj:`None` (creates a new one instead).
   :type session: :class:`~aiohttp.ClientSession` | :py:obj:`None`
   """
 
@@ -612,13 +612,13 @@ class BaseApplicationClient(HttpClient):
     )
 
   async def get_vote(
-    self, id: int, user_id: int, source: UserSource
+    self, project_id: int, user_id: int, source: UserSource
   ) -> PartialVote | None:
     """
     Fetches the most recent vote for a specific user.
 
-    :param id: The project's Top.gg ID.
-    :type id: :py:class:`int`
+    :param project_id: The project's Top.gg ID.
+    :type project_id: :py:class:`int`
     :param user_id: The ID of the user to look up. The expected format depends on the source parameter.
     :type user_id: :py:class:`int`
     :param source: The ID type being provided.
@@ -635,7 +635,9 @@ class BaseApplicationClient(HttpClient):
     try:
       return PartialVote(
         await self._json_request(
-          'GET', f'/projects/{id}/votes/{user_id}', params={'source': source.value}
+          'GET',
+          f'/projects/{project_id}/votes/{user_id}',
+          params={'source': source.value},
         )
       )
     except RequestError as error:  # pragma: nocover
@@ -941,7 +943,20 @@ class Oauth2URL:
 
 
 class Oauth2:
-  """An oauth2 manager."""
+  r"""
+  An oauth2 manager.
+
+  :param client_id: The client ID.
+  :type client_id: :py:class:`int`
+  :param client_secret: The client secret.
+  :type client_secret: :py:class:`str`
+  :param redirect_uri: The redirect URI.
+  :type redirect_uri: :py:class:`str`
+  :param scopes: An array of scope strings.
+  :type scopes: :py:class:`list`\ [:py:class:`str`\ ]
+  :param session: Whether to use an existing :class:`~aiohttp.ClientSession` for requesting or not. Defaults to :py:obj:`None` (creates a new one instead).
+  :type session: :class:`~aiohttp.ClientSession` | :py:obj:`None`
+  """
 
   __slots__: tuple[str, ...] = (
     '_client_id',

@@ -128,7 +128,7 @@ class Test:
 
 
 class IntegrationCreate:
-  """A integration.create webhook payload that fires when a user visits your integration page on Top.gg and clicks the Connect button."""
+  """An integration.create webhook payload that fires when a user visits your integration page on Top.gg and clicks the Connect button."""
 
   __slots__: tuple[str, ...] = ('connection_id', 'project', 'user', 'webhook_secret')
 
@@ -155,7 +155,7 @@ class IntegrationCreate:
 
 
 class IntegrationDelete:
-  """A integration.delete webhook payload that fires when a user removes the managed webhook from their dashboard."""
+  """An integration.delete webhook payload that fires when a user removes the managed webhook from their dashboard."""
 
   __slots__: tuple[str, ...] = ('connection_id',)
 

@@ -339,13 +339,13 @@ class DiscordServerMetrics(Metrics):
   """
   A Discord server's metrics.
 
-  :param member_count: The server's server count.
+  :param member_count: The server's total member count.
   :type member_count: :py:class:`int` | :py:obj:`None`
-  :param online_count: The server's shard count.
+  :param online_count: The server's online member count.
   :type online_count: :py:class:`int` | :py:obj:`None`
 
-  :exception TypeError: ``online_count`` is not an :py:class:`int` or ``online_count`` is not an :py:class:`int`.
-  :exception ValueError: The ``online_count`` and/or ``online_count`` must be specified.
+  :exception TypeError: ``member_count`` is not an :py:class:`int` or ``online_count`` is not an :py:class:`int`.
+  :exception ValueError: The ``member_count`` and/or ``online_count`` must be specified.
   """
 
   __slots__: tuple[str, ...] = ('member_count', 'online_count')
