@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 # SPDX-FileCopyrightText: 2021-2024 Assanali Mukhanov & Top.gg
-# SPDX-FileCopyrightText: 2024-2026 null8626 & Top.gg
+# SPDX-FileCopyrightText: 2024-2027 null8626 & Top.gg
 
 from datetime import datetime
 
@@ -98,8 +98,8 @@ class VoteCreate:
   def __init__(self, json: dict):
     self.id = int(json['id'])
     self.weight = json['weight']
-    self.created_at = datetime.fromisoformat(json['created_at'].replace('Z', '+00:00'))
-    self.expires_at = datetime.fromisoformat(json['expires_at'].replace('Z', '+00:00'))
+    self.created_at = datetime.fromisoformat(json['created_at'])
+    self.expires_at = datetime.fromisoformat(json['expires_at'])
     self.project = Project(json['project'])
     self.user = User(json['user'])
     self.query = json.get('query', {})

@@ -3,7 +3,7 @@ requires = ["setuptools"]
 
 [project]
 name = "topggpy"
-version = "2.1.1"
+version = "2.2.0"
 description = "The community-maintained Python SDK for Top.gg."
 readme = "README.md"
 license = "MIT"
@@ -28,7 +28,7 @@ classifiers = [
 requires-python = ">=3.12"
 
 [project.optional-dependencies]
-dev = ["mock>=5.2.0", "pytest>=9.2.0", "pytest-asyncio>=1.5.0", "pytest-mock>=3.17.0", "pytest-cov>=7.1.0", "ruff>=0.17.6"]
+dev = ["mock>=5.2.0", "pytest>=9.2.0", "pytest-asyncio>=1.5.0", "pytest-mock>=3.17.0", "pytest-cov>=7.1.0", "ruff>=0.17.8"]
 
 [project.urls]
 Documentation = "https://topggpy.readthedocs.io/en/latest/"
@@ -37,7 +37,7 @@ Repository = "https://github.com/top-gg-community/python-sdk"
 "Support server" = "https://discord.gg/EYHTgJX"
 
 [tool.pytest.ini_options]
-minversion = "8.0"
+minversion = "9.2"
 testpaths = ["tests"]
 
 [tool.coverage.report]

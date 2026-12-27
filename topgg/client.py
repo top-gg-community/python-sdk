@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 # SPDX-FileCopyrightText: 2021-2024 Assanali Mukhanov & Top.gg
-# SPDX-FileCopyrightText: 2024-2026 null8626 & Top.gg
+# SPDX-FileCopyrightText: 2024-2027 null8626 & Top.gg
 
 import base64
 import hashlib
@@ -165,10 +165,11 @@ class ProjectClient(HttpClient):
     method: str,
     path: str,
     *,
-    headers: dict[str, Any] = {},
+    headers: dict[str, Any] | None = None,
     params: Query = None,
     body: Any = None,
   ) -> Any:
+    headers = headers or {}
     headers['Content-Type'] = 'application/json'
 
     return await self._request(method, path, headers, params=params, body=body)
@@ -337,14 +338,14 @@ class ProjectClient(HttpClient):
       await self._json_request('GET', '/projects/@me/votes', params=params),
     )
 
-  async def get_vote(self, user_id: int, source: UserSource) -> PartialVote | None:
+  async def get_vote(self, user_id: int, user_source: UserSource) -> PartialVote | None:
     """
     Fetches the most recent vote for a specific user.
 
-    :param user_id: The ID of the user to look up. The expected format depends on the source parameter.
+    :param user_id: The ID of the user to look up. The expected format depends on the ``user_source`` parameter.
     :type user_id: :py:class:`int`
-    :param source: The ID type being provided.
-    :type source: :class:`.UserSource`
+    :param user_source: The source platform of the provided user ID.
+    :type user_source: :class:`.UserSource`
 
     :exception Error: The client is already closed.
     :exception RequestError: The client received a non-favorable response from the API.
@@ -357,7 +358,7 @@ class ProjectClient(HttpClient):
     try:
       return PartialVote(
         await self._json_request(
-          'GET', f'/projects/@me/votes/{user_id}', params={'source': source.value}
+          'GET', f'/projects/@me/votes/{user_id}', params={'source': user_source.value}
         )
       )
     except RequestError as error:  # pragma: nocover
@@ -385,10 +386,11 @@ class BaseApplicationClient(HttpClient):
     method: str,
     path: str,
     *,
-    headers: dict[str, Any] = {},
+    headers: dict[str, Any] | None = None,
     params: Query = None,
     body: Any = None,
   ) -> Any:
+    headers = headers or {}
     headers['Content-Type'] = 'application/json'
 
     return await self._request(method, path, headers, params=params, body=body)
@@ -612,17 +614,17 @@ class BaseApplicationClient(HttpClient):
     )
 
   async def get_vote(
-    self, project_id: int, user_id: int, source: UserSource
+    self, project_id: int, user_id: int, user_source: UserSource
   ) -> PartialVote | None:
     """
     Fetches the most recent vote for a specific user.
 
     :param project_id: The project's Top.gg ID.
     :type project_id: :py:class:`int`
-    :param user_id: The ID of the user to look up. The expected format depends on the source parameter.
+    :param user_id: The ID of the user to look up. The expected format depends on the ``user_source`` parameter.
     :type user_id: :py:class:`int`
-    :param source: The ID type being provided.
-    :type source: :class:`.UserSource`
+    :param user_source: The source platform of the provided user ID.
+    :type user_source: :class:`.UserSource`
 
     :exception Error: The client is already closed.
     :exception RequestError: The client received a non-favorable response from the API.
@@ -637,7 +639,7 @@ class BaseApplicationClient(HttpClient):
         await self._json_request(
           'GET',
           f'/projects/{project_id}/votes/{user_id}',
-          params={'source': source.value},
+          params={'source': user_source.value},
         )
       )
     except RequestError as error:  # pragma: nocover
@@ -869,8 +871,9 @@ class Oauth2Session:
     token: str | None = None,
     refresh_token: str | None = None,
     expires_at: datetime | None = None,
-    json: dict = {},
+    json: dict | None = None,
   ):
+    json = json or {}
     token = json.get('access_token', token)
     refresh_token = json.get('refresh_token', refresh_token)
 
@@ -991,8 +994,9 @@ class Oauth2:
     return f'<{__class__.__name__} client_id={self._client_id!r} redirect_uri={self._redirect_uri!r} scope={self._scope!r}>'
 
   async def _form_request(
-    self, method: str, path: str, body: str, *, headers: dict[str, Any] = {}
+    self, method: str, path: str, body: str, *, headers: dict[str, Any] | None = None
   ) -> Any:
+    headers = headers or {}
     headers['Content-Type'] = 'application/x-www-form-urlencoded'
 
     return await self._http._request(

@@ -6,6 +6,7 @@ prune tests
 exclude .gitignore
 exclude .readthedocs.yml
 exclude ruff.toml
+exclude uv.lock
 exclude LICENSE
 exclude ISSUE_TEMPLATE.md
 exclude PULL_REQUEST_TEMPLATE.md

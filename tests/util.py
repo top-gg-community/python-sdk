@@ -119,8 +119,10 @@ class RequestMock:
     reason: str,
     *,
     response: str | dict | None = None,
-    headers: CIMultiDict = CIMultiDict(),
+    headers: CIMultiDict | None = None,
   ):
+    headers = headers or CIMultiDict()
+
     self.__mock_response = mock.Mock(specs=aiohttp.ClientResponse)
 
     self.__mock_response.status = status
